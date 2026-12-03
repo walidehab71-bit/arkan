@@ -17,7 +17,7 @@ label{display:block;font-weight:700;margin:12px 0 4px}input{width:100%;padding:1
 <script>
 const $=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TY={villa:'فيلا',apartment:'شقة',studio:'ستوديو',duplex:'دوبلكس',penthouse:'بنتهاوس',chalet:'شاليه',townhouse:'تاون هاوس',twin:'توين هاوس',standalone:'ستاند ألون'},AR={'north-coast':'الساحل الشمالي','new-alamein':'العلمين الجديدة','new-cairo':'القاهرة الجديدة','cairo-giza':'القاهرة / الجيزة',other:'منطقة تانية'},SD={sea:'بحري',inland:'قبلي'},TM={ready:'استلام فوري','6m':'خلال 6 شهور','1y':'بعد سنة','2y':'بعد سنتين أو أكتر',flex:'لسه مش متأكد'};
+const TY={villa:'فيلا',apartment:'شقة',studio:'ستوديو',duplex:'دوبلكس',penthouse:'بنتهاوس',chalet:'شاليه',townhouse:'تاون هاوس',twin:'توين هاوس',standalone:'ستاند ألون'},AR={'north-coast':'الساحل الشمالي','new-alamein':'العلمين الجديدة','new-cairo':'القاهرة الجديدة','new-capital':'العاصمة الإدارية','cairo-giza':'القاهرة / الجيزة',other:'منطقة تانية'},SD={sea:'بحري',inland:'قبلي'},TM={ready:'استلام فوري','6m':'خلال 6 شهور','1y':'بعد سنة','2y':'بعد سنتين أو أكتر',flex:'لسه مش متأكد'};
 function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3000)}
 let R=[],flt='all',defPw=false,armed=null;
 async function api(u,o){const r=await fetch(u,o);if(r.status===401&&u!=='/api/login'){showLogin();throw new Error('auth')}return r}
