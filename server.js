@@ -33,7 +33,7 @@ function limited(ip) { const f = fails[ip]; return f && f.n >= 8 && Date.now() -
 
 const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const TYPES_OK = ['villa', 'apartment', 'studio', 'duplex', 'penthouse', 'chalet', 'townhouse', 'twin', 'standalone'];
-const AREAS_OK = ['north-coast', 'new-alamein', 'new-cairo', 'cairo-giza', 'other'];
+const AREAS_OK = ['north-coast', 'new-alamein', 'new-cairo', 'new-capital', 'cairo-giza', 'other'];
 const SIDES_OK = ['sea', 'inland'];
 const TIMING_OK = ['ready', '6m', '1y', '2y', 'flex'];
 const subs = {};
