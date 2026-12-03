@@ -4,8 +4,8 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'arkan123';
 const PHONE = process.env.PHONE || '01113243107';
 const DATA = path.join(__dirname, 'data.json');
-const FILES = { '/': 'index.html', '/index.html': 'index.html', '/admin': 'admin.html', '/admin.html': 'admin.html', '/style.css': 'style.css', '/logo.png': 'logo.png', '/icon.png': 'icon.png' };
-const TYPES = { png: 'image/png', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8' };
+const FILES = { '/': 'index.html', '/index.html': 'index.html', '/admin': 'admin.html', '/admin.html': 'admin.html', '/style.css': 'style.css', '/logo.png': 'logo.png', '/icon.png': 'icon.png', '/devs.js': 'devs.js', '/pro.css': 'pro.css' };
+const TYPES = { png: 'image/png', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8' };
 
 // ---- storage: Postgres when DATABASE_URL is set, else a JSON file ----
 let pool = null, mem = {};
@@ -46,10 +46,17 @@ const send = (res, code, obj, extra) => { res.writeHead(code, Object.assign({ 'C
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x'), p = url.pathname, ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    if (req.method === 'GET' && (p === '/sahel' || p === '/sahel.html')) { res.writeHead(302, { Location: '/#nc' }); return res.end(); }
+    if (req.method === 'GET' && p === '/robots.txt') { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://arkan-c1p2.onrender.com/sitemap.xml\n'); }
+    if (req.method === 'GET' && p === '/sitemap.xml') { res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' }); return res.end('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://arkan-c1p2.onrender.com/</loc></url></urlset>'); }
+    if (req.method === 'GET' && process.env.GSC_TOKEN && p === '/' + String(process.env.GSC_TOKEN).replace(/[^\w.-]/g, '') + '.html' && /^\/google/.test(p)) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end('google-site-verification: ' + p.slice(1)); }
     if (req.method === 'GET' && FILES[p]) {
       const f = FILES[p], ext = f.split('.').pop();
       res.writeHead(200, { 'Content-Type': TYPES[ext], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-      return res.end(ext === 'png' ? Buffer.from(fs.readFileSync(path.join(__dirname, f.replace('.png', '.b64')), 'utf8'), 'base64') : fs.readFileSync(path.join(__dirname, f)));
+      if (ext === 'png') return res.end(Buffer.from(fs.readFileSync(path.join(__dirname, f.replace('.png', '.b64')), 'utf8'), 'base64'));
+      let txt = fs.readFileSync(path.join(__dirname, f), 'utf8');
+      if (ext === 'html' && f !== 'admin.html') txt = txt.replace('<!--GSC-->', process.env.GSC_TOKEN ? '<meta name="google-site-verification" content="' + String(process.env.GSC_TOKEN).replace(/[^\w-]/g, '') + '">' : '');
+      return res.end(txt);
     }
     if (req.method === 'GET' && p === '/api/info') return send(res, 200, { phone: PHONE });
     if (req.method === 'POST' && p === '/api/request') {
@@ -64,7 +71,7 @@ const server = http.createServer(async (req, res) => {
       if (!TIMING_OK.includes(b.timing)) return send(res, 400, { error: 'timing' });
       s.push(Date.now());
       const list = await getReqs();
-      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), area: AREAS_OK.includes(b.area) ? b.area : '', dev: DEVS_OK.includes(b.dev) ? b.dev : '', side: b.area === 'north-coast' && SIDES_OK.includes(b.side) ? b.side : '', message: String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1500), status: 'new', created: Date.now() });
+      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), area: AREAS_OK.includes(b.area) ? b.area : '', dev: DEVS_OK.includes(b.dev) ? b.dev : '', side: (b.area === 'north-coast' || b.area === 'ain-sokhna') && SIDES_OK.includes(b.side) ? b.side : '', message: String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1500), status: 'new', created: Date.now() });
       await saveReqs(list.slice(0, 2000));
       return send(res, 200, { ok: true });
     }
