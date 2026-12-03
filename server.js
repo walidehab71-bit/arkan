@@ -32,7 +32,8 @@ const fails = {};
 function limited(ip) { const f = fails[ip]; return f && f.n >= 8 && Date.now() - f.t < 15 * 60000; }
 
 const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
-const TYPES_OK = ['villa', 'apartment', 'studio'];
+const TYPES_OK = ['villa', 'apartment', 'studio', 'duplex', 'penthouse', 'chalet', 'townhouse', 'twin', 'standalone'];
+const AREAS_OK = ['north-coast', 'new-alamein', 'new-cairo', 'cairo-giza', 'other'];
 const TIMING_OK = ['ready', '6m', '1y', '2y', 'flex'];
 const subs = {};
 function body(req, max) {
@@ -50,7 +51,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && p === '/api/info') return send(res, 200, { phone: PHONE });
     if (req.method === 'POST' && p === '/api/request') {
-      const b = await body(req, 5000);
+      const b = await body(req, 12000);
       if (b.website) return send(res, 200, { ok: true }); // honeypot
       const s = subs[ip] = (subs[ip] || []).filter(t => Date.now() - t < 10 * 60000);
       if (s.length >= 5) return send(res, 429, { error: 'many' });
@@ -61,7 +62,7 @@ const server = http.createServer(async (req, res) => {
       if (!TIMING_OK.includes(b.timing)) return send(res, 400, { error: 'timing' });
       s.push(Date.now());
       const list = await getReqs();
-      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), status: 'new', created: Date.now() });
+      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), area: AREAS_OK.includes(b.area) ? b.area : '', message: String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1500), status: 'new', created: Date.now() });
       await saveReqs(list.slice(0, 2000));
       return send(res, 200, { ok: true });
     }
