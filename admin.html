@@ -9,7 +9,7 @@ label{display:block;font-weight:700;margin:12px 0 4px}input{width:100%;padding:1
 .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ty{font-size:19px;font-weight:800}.badge{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700}.badge.n{background:#fdecc8;color:#8a5a00}.badge.d{background:#d8f1e4;color:#146b43}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;color:#444}.meta small{display:block;color:var(--muted)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{flex:1;min-width:110px}.new{border-inline-start:5px solid #c9a24b}
-.msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b2430;color:#fff;padding:12px 20px;border-radius:12px;z-index:30;display:none}
+.note{background:#faf6ea;border-inline-start:4px solid #c9a24b;border-radius:10px;padding:10px 12px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word}.note small{display:block;color:var(--muted);margin-bottom:2px}.box:hover{box-shadow:0 8px 24px rgba(10,31,64,.1)}.box{transition:box-shadow .3s}.msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b2430;color:#fff;padding:12px 20px;border-radius:12px;z-index:30;display:none}
 .warn{background:#fff3cd;border:1px solid #f1d98a;border-radius:12px;padding:12px;margin-bottom:14px}.empty{text-align:center;color:var(--muted);padding:50px 10px}
 </style></head><body>
 <div class="top"><div style="display:flex;align-items:center;gap:10px"><img src="/logo.png" alt=""><b>طلبات العملاء</b></div><div style="display:flex;gap:8px"><a class="btn line sm" href="/" target="_blank">شوف الموقع</a><button class="btn line sm" id="out" style="display:none">خروج</button></div></div>
@@ -17,7 +17,7 @@ label{display:block;font-weight:700;margin:12px 0 4px}input{width:100%;padding:1
 <script>
 const $=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TY={villa:'فيلا',apartment:'شقة',studio:'ستوديو'},TM={ready:'استلام فوري','6m':'خلال 6 شهور','1y':'بعد سنة','2y':'بعد سنتين أو أكتر',flex:'لسه مش متأكد'};
+const TY={villa:'فيلا',apartment:'شقة',studio:'ستوديو',duplex:'دوبلكس',penthouse:'بنتهاوس',chalet:'شاليه',townhouse:'تاون هاوس',twin:'توين هاوس',standalone:'ستاند ألون'},AR={'north-coast':'الساحل الشمالي','new-alamein':'العلمين الجديدة','new-cairo':'القاهرة الجديدة','cairo-giza':'القاهرة / الجيزة',other:'منطقة تانية'},TM={ready:'استلام فوري','6m':'خلال 6 شهور','1y':'بعد سنة','2y':'بعد سنتين أو أكتر',flex:'لسه مش متأكد'};
 function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3000)}
 let R=[],flt='all',defPw=false,armed=null;
 async function api(u,o){const r=await fetch(u,o);if(r.status===401&&u!=='/api/login'){showLogin();throw new Error('auth')}return r}
@@ -32,7 +32,8 @@ function draw(){const nn=R.filter(r=>r.status==='new').length,L=R.filter(r=>flt=
  app.innerHTML=(defPw?'<div class="warn">تنبيه: كلمة السر لسه الافتراضية. غيرها من إعدادات Render (ADMIN_PASSWORD) في أقرب وقت.</div>':'')+
  `<div class="tabs"><button class="tab ${flt==='all'?'on':''}" data-f="all">الكل (${R.length})</button><button class="tab ${flt==='new'?'on':''}" data-f="new">جديد (${nn})</button><button class="tab ${flt==='done'?'on':''}" data-f="done">تم التواصل (${R.length-nn})</button><button class="tab" id="rf">تحديث</button></div>`+
  (L.length?L.map(r=>`<div class="box ${r.status==='new'?'new':''}"><div class="row"><div><div class="ty">${TY[r.type]||esc(r.type)}${r.name?' · '+esc(r.name):''}</div><small style="color:var(--muted)">${ago(r.created)}</small></div><span class="badge ${r.status==='new'?'n':'d'}">${r.status==='new'?'جديد':'تم التواصل'}</span></div>
- <div class="meta"><div><small>الميزانية</small><b>${esc(r.budget)}</b></div><div><small>محتاجه امتى</small><b>${TM[r.timing]||esc(r.timing)}</b></div><div><small>التليفون</small><b dir="ltr" style="display:inline-block">${esc(r.phone)}</b></div></div>
+ <div class="meta"><div><small>الميزانية</small><b>${esc(r.budget)}</b></div><div><small>محتاجه امتى</small><b>${TM[r.timing]||esc(r.timing)}</b></div>${r.area?`<div><small>المنطقة</small><b>${AR[r.area]||esc(r.area)}</b></div>`:''}<div><small>التليفون</small><b dir="ltr" style="display:inline-block">${esc(r.phone)}</b></div></div>
+ ${r.message?`<div class="note"><small>رسالة العميل</small><div>${esc(r.message)}</div></div>`:''}
  <div class="acts"><a class="btn gold sm" href="tel:${esc(r.phone.replace(/[^0-9+]/g,''))}">اتصال</a><a class="btn sm" href="https://wa.me/${esc(waNum(r.phone))}">واتساب</a><button class="btn line sm" data-s="${r.id}">${r.status==='new'?'تم التواصل':'رجّعه جديد'}</button><button class="btn red sm" data-d="${r.id}">${armed===r.id?'متأكد؟ دوس تاني':'حذف'}</button></div></div>`).join(''):'<div class="empty">لسه مفيش طلبات هنا.</div>');
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()});$('rf').onclick=()=>load().then(()=>toast('تم التحديث'));
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const r=R.find(x=>x.id===b.dataset.s);const x=await api('/api/admin/requests/'+r.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:r.status==='new'?'done':'new'})});R=(await x.json()).requests;draw()});
