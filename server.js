@@ -71,7 +71,7 @@ const server = http.createServer(async (req, res) => {
       if (!TIMING_OK.includes(b.timing)) return send(res, 400, { error: 'timing' });
       s.push(Date.now());
       const list = await getReqs();
-      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), area: AREAS_OK.includes(b.area) ? b.area : '', dev: DEVS_OK.includes(b.dev) ? b.dev : '', side: (b.area === 'north-coast' || b.area === 'ain-sokhna') && SIDES_OK.includes(b.side) ? b.side : '', message: String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1500), status: 'new', created: Date.now() });
+      list.unshift({ id: crypto.randomBytes(6).toString('hex'), type: b.type, budget: str(b.budget, 60), timing: str(b.timing, 60), phone, name: str(b.name, 80), area: AREAS_OK.includes(b.area) ? b.area : '', dev: DEVS_OK.includes(b.dev) ? b.dev : '', side: ['north-coast', 'new-alamein', 'ain-sokhna'].includes(b.area) && SIDES_OK.includes(b.side) ? b.side : '', message: String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, 1500), status: 'new', created: Date.now() });
       await saveReqs(list.slice(0, 2000));
       return send(res, 200, { ok: true });
     }
