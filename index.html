@@ -1,0 +1,107 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arkan Real Estate | Tell us what you are looking for</title><meta name="description" content="Tell Arkan Real Estate the home you want and we will call you.">
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#0a1f40;--navy2:#13305c;--gold:#c9a24b;--gold2:#e4c880;--cream:#f8f5ee;--serif:Georgia,"Times New Roman","Noto Serif",serif}
+body{background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.2px}
+header{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;transition:background .35s,box-shadow .35s,padding .35s}
+header.s{background:rgba(9,31,62,.97);box-shadow:0 6px 24px rgba(0,0,0,.2);padding-block:8px}
+header img{height:46px;display:block;mix-blend-mode:lighten}
+.r{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid rgba(228,200,128,.6);color:#fff;background:transparent;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;text-decoration:none;letter-spacing:.5px;transition:all .25s}
+.pill:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}.pill.f{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;color:#fff;padding:120px 6vw 70px;background:radial-gradient(1200px 600px at 80% 10%,#1d4380 0,transparent 60%),radial-gradient(900px 500px at 0 100%,#13305c 0,transparent 60%),var(--navy);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(201,162,75,.25);border-radius:50%;animation:float 14s ease-in-out infinite}
+.hero:before{width:520px;height:520px;inset-inline-end:-120px;top:10%}.hero:after{width:340px;height:340px;inset-inline-end:8%;bottom:-120px;animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-26px) scale(1.04)}}
+.hin{position:relative;max-width:760px}
+.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:5px;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,7.5vw,74px);line-height:1.08;margin:0 0 22px}.hero h1 em{font-style:italic;color:var(--gold2)}
+.line{width:0;height:2px;background:var(--gold);margin:0 0 24px;animation:grow 1.2s .5s forwards}@keyframes grow{to{width:120px}}
+.hero p{font-size:clamp(16px,2.2vw,20px);opacity:.82;max-width:560px;margin:0 0 32px;line-height:1.7}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.cta .btn{padding:15px 28px;border-radius:999px;letter-spacing:.6px;transition:transform .25s,background .25s,color .25s}.cta .btn:hover{transform:translateY(-2px)}
+.cta .btn.gold,.go{background:var(--gold);color:var(--navy)}.cta .btn.gold:hover,.go:hover{background:var(--gold2)}
+.cta .btn.o{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}.cta .btn.o:hover{background:#fff;color:var(--navy)}
+.up{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}@keyframes up{to{opacity:1;transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.sec{max-width:860px;margin:auto;padding:80px 5vw 30px}
+.sec h2{font-size:clamp(30px,4.5vw,46px);color:var(--navy);margin:0 0 6px}.sec .gl{width:70px;height:2px;background:var(--gold);margin:12px 0 14px}.sec .sub{color:#7a7468;margin:0 0 34px}
+.form{background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(10,31,64,.12);padding:clamp(20px,4vw,40px);border-top:4px solid var(--gold)}
+.fl{display:block;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#8a826e;margin:26px 0 12px}.fl:first-child{margin-top:0}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tp{border:1.5px solid #e5dec9;border-radius:10px;background:#fff;padding:20px 8px 16px;cursor:pointer;text-align:center;color:var(--navy);transition:all .3s;font-family:var(--serif);font-size:18px}
+.tp svg{width:46px;height:46px;stroke:var(--navy);fill:none;stroke-width:1.5;display:block;margin:0 auto 10px;transition:transform .35s,stroke .3s}
+.tp:hover{border-color:var(--gold);transform:translateY(-3px)}.tp:hover svg{transform:scale(1.12)}
+.tp.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 12px 28px rgba(10,31,64,.3)}.tp.on svg{stroke:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:1.5px solid #e5dec9;background:#fff;border-radius:999px;padding:11px 20px;cursor:pointer;color:var(--navy);transition:all .25s;font-size:15px}
+.chip:hover{border-color:var(--gold)}.chip.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.in2{width:100%;padding:16px 18px;border:1.5px solid #e5dec9;border-radius:10px;font-size:17px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.in2:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.18)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}.pill.f{display:none}}
+.go{display:block;width:100%;margin-top:30px;border:0;border-radius:999px;padding:18px;font-size:17px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.go:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(201,162,75,.4)}.go:disabled{opacity:.6;transform:none}
+.err{color:#b3392b;font-size:14px;margin-top:12px;min-height:20px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.ok{text-align:center;padding:30px 10px;display:none}.ok.on{display:block;animation:up .8s forwards}
+.ok svg{width:84px;height:84px}.ok circle{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:260;stroke-dashoffset:260;animation:dr 1s .1s forwards}.ok path{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dr .6s .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok h3{font-size:30px;color:var(--navy);margin:14px 0 6px}.ok p{color:#6c675b;margin:0}
+.band{background:var(--navy);color:#fff;margin-top:80px;padding:56px 6vw;text-align:center}.band h2{font-size:clamp(24px,4vw,36px);margin:0 0 20px}
+footer{background:#091f3e;color:rgba(255,255,255,.55);text-align:center;padding:26px;font-size:13px;letter-spacing:1px}footer img{height:40px;display:block;margin:0 auto 10px;mix-blend-mode:lighten}
+.floatcall{position:fixed;bottom:18px;inset-inline-end:18px;z-index:25;border-radius:999px;background:var(--gold);color:var(--navy);box-shadow:0 10px 28px rgba(0,0,0,.3);animation:pulse 3s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 0 rgba(201,162,75,.5)}60%{box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 14px rgba(201,162,75,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}.line{width:120px}.ok circle,.ok path{stroke-dashoffset:0}}
+</style></head><body>
+<header id="hd"><img src="/logo.png" alt="Arkan Real Estate"><div class="r"><button class="pill" id="lang">العربية</button><a class="pill f" id="callTop" href="#"></a></div></header>
+<section class="hero"><div class="hin"><div class="eyebrow up d1" id="eb"></div><h1 class="up d2" id="h1"></h1><div class="line"></div><p class="up d3" id="h2"></p><div class="cta up d4"><a class="btn gold" href="#req" id="c1"></a><a class="btn o" id="c2" href="#"></a></div></div></section>
+<section class="sec" id="req"><h2 class="rv" id="ft"></h2><div class="gl rv"></div><p class="sub rv" id="fs"></p>
+<div class="form rv" id="form">
+<form id="f" novalidate autocomplete="on">
+<span class="fl" id="l1"></span>
+<div class="types" id="types">
+<button type="button" class="tp" data-v="villa"><svg viewBox="0 0 48 48"><path d="M4 24 24 8l20 16M9 21v21h30V21M20 42V30h8v12M13 27h4M31 27h4"/></svg><span data-k="villa"></span></button>
+<button type="button" class="tp" data-v="apartment"><svg viewBox="0 0 48 48"><path d="M10 44V6h28v38M6 44h36M16 13h5M27 13h5M16 22h5M27 22h5M16 31h5M27 31h5M21 44v-7h6v7"/></svg><span data-k="apartment"></span></button>
+<button type="button" class="tp" data-v="studio"><svg viewBox="0 0 48 48"><path d="M6 40V16l18-8 18 8v24M6 40h36M16 40V26h16v14M19 26v-4h10v4"/></svg><span data-k="studio"></span></button></div>
+<span class="fl" id="l2"></span><input class="in2" id="budget" inputmode="text" maxlength="60" autocomplete="off">
+<span class="fl" id="l3"></span><div class="chips" id="chips"></div>
+<span class="fl" id="l4"></span>
+<div class="two"><input class="in2" id="phone" type="tel" inputmode="tel" maxlength="25" autocomplete="tel"><input class="in2" id="name" maxlength="80" autocomplete="name"></div>
+<input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="go" id="go"></button><div class="err" id="err" role="alert"></div></form>
+<div class="ok" id="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg><h3 id="ot"></h3><p id="op"></p></div>
+</div></section>
+<section class="band rv"><h2 id="bt"></h2><div class="cta" style="justify-content:center"><a class="btn gold" id="b1" href="#"></a><a class="btn o" id="b2" href="#"></a></div></section>
+<footer><img src="/logo.png" alt=""><span id="foot"></span></footer>
+<a class="btn floatcall" id="callFloat" href="#"></a>
+<script>
+const T={en:{dir:'ltr',lang:'العربية',eb:'Arkan Real Estate',h1:'Tell us your dream home. <em>We will find it.</em>',h2:'Share what you are looking for and our team will call you with the best options.',c1:'Request your home',call:'Call',call2:'Call now',wa:'WhatsApp',ft:'What are you looking for?',fs:'It takes less than a minute.',l1:'Property type',l2:'Your budget',l3:'When do you need it?',l4:'How can we reach you?',villa:'Villa',apartment:'Apartment',studio:'Studio',bph:'e.g. 5,000,000 EGP',tm:{ready:'Ready to move',"6m":'Within 6 months','1y':'In 1 year','2y':'In 2+ years',flex:'Not sure yet'},ph:'Phone number',nm:'Your name (optional)',go:'Send my request',sending:'Sending...',e:{type:'Please choose a property type.',budget:'Please enter your budget.',timing:'Please choose when you need it.',phone:'Please enter a valid phone number.',many:'Too many requests. Please try again in a few minutes.',fail:'Something went wrong. Please try again or call us.'},ot:'Thank you!',op:'We received your request and will call you soon.',bt:'Prefer to talk now?',foot:'ARKAN REAL ESTATE  ·  '},
+ar:{dir:'rtl',lang:'English',eb:'أركان للعقارات',h1:'قولنا على بيت أحلامك. <em>وإحنا نلاقيه.</em>',h2:'اكتب اللي بتدور عليه وفريقنا هيتصل بيك بأحسن الخيارات.',c1:'اطلب بيتك',call:'اتصل',call2:'اتصل الآن',wa:'واتساب',ft:'بتدور على إيه؟',fs:'ياخد أقل من دقيقة.',l1:'نوع العقار',l2:'ميزانيتك',l3:'محتاجه امتى؟',l4:'نكلمك على إيه؟',villa:'فيلا',apartment:'شقة',studio:'ستوديو',bph:'مثال: 5,000,000 جنيه',tm:{ready:'استلام فوري',"6m":'خلال 6 شهور','1y':'بعد سنة','2y':'بعد سنتين أو أكتر',flex:'لسه مش متأكد'},ph:'رقم التليفون',nm:'اسمك (اختياري)',go:'ابعت طلبي',sending:'جاري الإرسال...',e:{type:'اختار نوع العقار.',budget:'اكتب ميزانيتك.',timing:'اختار محتاجه امتى.',phone:'اكتب رقم تليفون صحيح.',many:'محاولات كتير. جرب كمان كام دقيقة.',fail:'حصلت مشكلة. جرب تاني أو اتصل بينا.'},ot:'شكراً لك!',op:'وصلنا طلبك وهنتصل بيك قريباً.',bt:'عايز تتكلم دلوقتي؟',foot:'أركان للعقارات  ·  '}};
+let L=localStorage.getItem('lang3')||'en',phone='01113243107',type='',timing='';
+const $=id=>document.getElementById(id);
+function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=t.dir;
+ $('lang').textContent=t.lang;$('eb').textContent=t.eb;$('h1').innerHTML=t.h1;$('h2').textContent=t.h2;$('c1').textContent=t.c1;$('ft').textContent=t.ft;$('fs').textContent=t.fs;
+ for(const k of['l1','l2','l3','l4','bt'])$(k).textContent=t[k];
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
+ $('budget').placeholder=t.bph;$('phone').placeholder=t.ph;$('name').placeholder=t.nm;$('go').textContent=t.go;$('ot').textContent=t.ot;$('op').textContent=t.op;
+ $('chips').innerHTML=Object.keys(t.tm).map(k=>`<button type="button" class="chip${k===timing?' on':''}" data-v="${k}">${t.tm[k]}</button>`).join('');
+ const tel='tel:'+phone,wa='https://wa.me/2'+phone;
+ $('callTop').textContent=t.call+' '+phone;$('callTop').href=tel;$('callFloat').textContent=t.call2;$('callFloat').href=tel;
+ $('c2').textContent=t.wa;$('c2').href=wa;$('b1').textContent=t.call2+' '+phone;$('b1').href=tel;$('b2').textContent=t.wa;$('b2').href=wa;$('foot').textContent=t.foot+phone}
+$('types').onclick=e=>{const b=e.target.closest('.tp');if(!b)return;type=b.dataset.v;document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x===b))};
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;timing=b.dataset.v;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))};
+$('f').onsubmit=async e=>{e.preventDefault();const t=T[L],er=$('err');er.textContent='';
+ const budget=$('budget').value.trim(),ph=$('phone').value.trim(),d=ph.replace(/\D/g,'');
+ if(!type)return er.textContent=t.e.type;if(!budget)return er.textContent=t.e.budget;if(!timing)return er.textContent=t.e.timing;
+ if(!/^[0-9+\-\s()]+$/.test(ph)||d.length<8||d.length>15)return er.textContent=t.e.phone;
+ $('go').disabled=true;$('go').textContent=t.sending;
+ try{const r=await fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,budget,timing,phone:ph,name:$('name').value,website:$('website').value})});
+  if(r.ok){$('f').style.display='none';$('ok').classList.add('on');return}
+  const j=await r.json().catch(()=>({}));er.textContent=r.status===429?t.e.many:(t.e[j.error]||t.e.fail)}catch(x){er.textContent=t.e.fail}
+ $('go').disabled=false;$('go').textContent=t.go};
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';localStorage.setItem('lang3',L);render()};
+addEventListener('scroll',()=>$('hd').classList.toggle('s',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+render();fetch('/api/info').then(r=>r.json()).then(d=>{phone=d.phone||phone;render()}).catch(()=>{});
+</script></body></html>
