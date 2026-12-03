@@ -125,6 +125,20 @@ html[dir=rtl] .pbar{transform-origin:right}
 .floatcall{animation:pulse 3s infinite,wob 6s ease-in-out infinite}@keyframes wob{50%{transform:translateY(-4px)}}
 .lgb img{transition:transform .4s}.dc:hover .lgb img{transform:scale(1.08)}
 .ncbox{transition:transform .5s}.ncbox:hover{transform:translateY(-4px)}
+
+/* larger text */
+body{font-size:17px;line-height:1.6}
+.fl{font-size:15px;letter-spacing:1.5px;margin:30px 0 14px}
+.chip{font-size:17px;padding:13px 22px}
+.tp{font-size:19px}
+.in2{font-size:18px}
+.sec .sub{font-size:18px}
+.cnt{font-size:14px}.lgnote{font-size:14px}.err{font-size:16px}
+.eyebrow{font-size:15px}.ncg span{font-size:16px;padding:9px 18px}.ncbox p{font-size:18px}
+.pill{font-size:16px}footer{font-size:15px}
+.dn{font-size:17px}.dc.nolg{justify-content:center}.dc.nolg .dn{font-size:24px;line-height:1.25;font-family:var(--serif);color:#f6e2a0;margin:auto 0}
+.mb p{font-size:17px}.go{font-size:18px}.ok p{font-size:17px}
+@media(max-width:560px){body{font-size:17px}.fl{font-size:15px}.chip{font-size:17px}.dc.nolg .dn{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.pt{display:none}.pbar{display:none}.brand .bn i{opacity:1;transform:none}*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}.line{width:120px}.ok circle,.ok path{stroke-dashoffset:0}}
 </style></head><body>
 <header id="hd"><img src="/logo.png" alt="Arkan Real Estate"><div class="r"><button class="pill" id="lang">العربية</button><a class="pill f" id="callTop" href="#"></a></div></header>
@@ -186,7 +200,7 @@ function render(){const t=T[L];document.documentElement.lang=L;document.document
  $('nce').textContent=t.nce;$('nct').textContent=t.nct;$('ncp').textContent=t.ncp;$('ncb').textContent=t.ncb;$('ncg').innerHTML=t.ncg.map(x=>`<span>${x}</span>`).join('');
  $('areas').innerHTML=Object.keys(AK).map(k=>`<button type="button" class="chip${k===area?' on':''}" data-v="${k}">${t.ar[AK[k]]}</button>`).join('');
  $('dt').textContent=t.dt;$('dsub').textContent=t.dsub;$('lgnote').textContent=t.lgn;
- $('dgrid').innerHTML=DV.map((d,i)=>`<button type="button" class="dc" data-dk="${d.k}" style="animation-delay:${i*.05}s">${LG(d)}<span class="dn">${L==='ar'?d.ar:d.en}</span></button>`).join('');
+ $('dgrid').innerHTML=DV.map((d,i)=>`<button type="button" class="dc${d.lg?'':' nolg'}" data-dk="${d.k}" style="animation-delay:${i*.05}s">${LG(d)}<span class="dn">${L==='ar'?d.ar:d.en}</span></button>`).join('');
  $('devchips').innerHTML=DV.map(d=>`<button type="button" class="chip${d.k===dev?' on':''}" data-v="${d.k}">${L==='ar'?d.ar:d.en}</button>`).join('');
  $('sides').innerHTML=['sea','inland'].map(k=>`<button type="button" class="chip${k===side?' on':''}" data-v="${k}">${t.sd[k]}</button>`).join('');$('sidebox').classList.toggle('open',area==='north-coast');
  for(const k of['l1','l2','l3','l4','l5','l6','l7','l8','bt'])$(k).textContent=t[k];
