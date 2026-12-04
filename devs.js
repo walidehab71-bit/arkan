@@ -47,3 +47,36 @@ function budgetHint(inp,ar){var h=document.getElementById('bh');if(!h){h=documen
  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b)});
  addEventListener('scroll',function(){b.classList.toggle('show',scrollY>700)},{passive:true})})();
 function countUp(el,to){var t0=null;(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(performance.now())}
+
+/* ---- rev 6 effects ---- */
+(function(){
+try{
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var d=document;
+// progress bar
+var pb=d.createElement('div');pb.id='pgbar';d.body.appendChild(pb);
+function pg(){var h=d.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+addEventListener('scroll',pg,{passive:true});pg();
+if(rm)return;
+// intro splash, once per visit
+if(!sessionStorage.getItem('arks')){
+ sessionStorage.setItem('arks','1');
+ var sp=d.createElement('div');sp.id='splash';sp.innerHTML='<b>ARKAN</b><i></i>';d.body.appendChild(sp);
+ setTimeout(function(){sp.classList.add('out')},1300);setTimeout(function(){sp.remove()},2100);
+}
+// floating particles
+var c=d.createElement('canvas');c.id='cvs';d.body.insertBefore(c,d.body.firstChild);
+var x=c.getContext('2d'),W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var n=innerWidth<700?28:55;
+for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.25+.08,a:Math.random()*.5+.2});
+(function f(){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.v;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fillStyle='rgba(150,190,255,'+p.a+')';x.fill()}requestAnimationFrame(f)})();
+// button ripple
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn,button');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,i=d.createElement('i');i.className='rip';i.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(i);setTimeout(function(){i.remove()},650)});
+// 3D tilt on developer cards (mouse only)
+if(matchMedia('(hover:hover)').matches){
+ d.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.dc');d.querySelectorAll('.dc').forEach(function(k){if(k!==c)k.style.transform=''});if(!c)return;var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(px*8)+'deg) rotateX('+(-py*8)+'deg) translateY(-4px)'});
+ d.addEventListener('mouseleave',function(){d.querySelectorAll('.dc').forEach(function(k){k.style.transform=''})});
+}
+}catch(e){}
+})();
