@@ -12,19 +12,6 @@ let pool = null, mem = {};
 const store = {
   async init() {
     if (process.env.DATABASE_URL) {
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
-const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'arkan123';
-const PHONE = process.env.PHONE || '01113243107';
-const DATA = path.join(__dirname, 'data.json');
-const FILES = { '/': 'index.html', '/index.html': 'index.html', '/admin': 'admin.html', '/admin.html': 'admin.html', '/style.css': 'style.css', '/logo.png': 'logo.png', '/icon.png': 'icon.png', '/devs.js': 'devs.js', '/pro.css': 'pro.css' };
-const TYPES = { png: 'image/png', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8' };
-
-// ---- storage: Postgres when DATABASE_URL is set, else a JSON file ----
-let pool = null, mem = {};
-const store = {
-  async init() {
-    if (process.env.DATABASE_URL) {
       const { Pool } = require('pg');
       pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false } });
       await pool.query('CREATE TABLE IF NOT EXISTS kv (k text PRIMARY KEY, v text NOT NULL)');
