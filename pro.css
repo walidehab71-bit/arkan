@@ -120,20 +120,14 @@ h2.rv+.gl{animation:glw 3.5s ease-in-out infinite}
 #slpan{position:fixed;bottom:74px;inset-inline-start:18px;z-index:42;width:min(360px,calc(100vw - 36px));max-height:60vh;overflow:auto;padding:18px;border-radius:16px;background:#08111f;border:1px solid #2f63b8;color:#eaf3ff;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s}
 #slpan.open{opacity:1;visibility:visible;transform:none}
 #slpan h4{margin:0 0 10px;font-family:Georgia,serif;font-weight:400;font-size:20px;color:#bcd6ff}
-#slpan ul,#bmbox ul{list-style:none;margin:0 0 14px;padding:0}
 #slpan li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
 #slpan li button{background:none;border:0;color:#7fb0ff;cursor:pointer;font-size:13px}
 #slpan p{color:#9db1d1;font-size:14px;margin:0}
 .slx{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:#9db1d1;font-size:24px;cursor:pointer}
 .slb{display:flex;flex-direction:column;gap:8px}
 .slb .btn{display:block;text-align:center;text-decoration:none;padding:12px}
-#bmbox{margin:6px 0 18px;padding:16px;border:1px dashed rgba(127,176,255,.45);border-radius:12px;background:rgba(20,40,80,.25)}
-#bmbox h5{margin:0 0 10px;font-size:15px;font-weight:600;color:#bcd6ff}
-#bmbox li{padding:6px 0;font-size:14px;color:#eaf3ff;border-bottom:1px solid rgba(255,255,255,.07)}
-#bmbox p{margin:0 0 8px;font-size:14px;color:#c8d6ee}
-#bmbox small{display:block;font-size:12px;color:#7f8fb3;line-height:1.6}
 #ctime{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
 #ctime span{width:100%;font-size:14px;color:#9db1d1}
 #shbtn{position:fixed;top:78px;inset-inline-end:14px;z-index:30;padding:7px 14px;border-radius:999px;border:1px solid rgba(127,176,255,.6);background:rgba(4,7,14,.8);color:#bcd6ff;cursor:pointer;font-size:13px}
 #err .btn{display:inline-block;margin-top:8px;padding:8px 16px;text-decoration:none}
-.srcl{color:#7fb0ff;text-decoration:underline;white-space:nowrap}
+#slpan ul{list-style:none;margin:0 0 14px;padding:0}
