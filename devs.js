@@ -180,3 +180,33 @@ var shl=function(){sb.textContent=t().sh};shl();new MutationObserver(shl).observ
 sb.onclick=function(){var data={title:'Arkan Real Estate',text:t().shm,url:location.origin+'/'};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){sb.textContent=t().copied;setTimeout(shl,1800)})}};
 }catch(e){}
 })();
+
+/* ---- rev 10: affordability finder, buyer checklist, WhatsApp topic buttons ---- */
+(function(){
+try{
+var d=document,$=function(i){return d.getElementById(i)},ar=function(){return d.documentElement.lang==='ar'};
+var X={en:{at:'What can I afford?',as:'Start from your monthly budget instead. We work out the unit price that fits, as a simple interest-free estimate.',am:'Monthly budget (EGP)',dp:'Down payment',yr:'Years to pay',yrs:'years',res:'Estimated unit price you can aim for',dpv:'Down payment',note:'Estimate only. Not an offer.',egp:'EGP',
+ct:'Before you buy: your checklist',cs:'General tips to ask about before paying for any unit. Tick each one as you go. This is not legal advice.',items:['Get the contract draft and read it before paying anything.','Ask for the delivery date in writing.','Ask for the full payment plan: down payment, every installment and any extra fees.','Ask what maintenance deposit or club fees apply.','Ask which finishing level is included.','Look at what the developer has already delivered in other projects.','Pay only to the company\'s official account and keep every receipt.'],done:'done',wq:'Questions? Ask Arkan on WhatsApp',w:[['Payment plans','Hello Arkan, I would like to ask about payment plans.'],['Delivery dates','Hello Arkan, I would like to ask about delivery dates.'],['Finishing','Hello Arkan, I would like to ask about the finishing level.']]},
+ar:{at:'أقدر أشتري بكام؟',as:'ابدأ من قسطك الشهري. هنحسب سعر الوحدة المناسب كتقدير بسيط بدون فوايد.',am:'القسط الشهري (جنيه)',dp:'المقدم',yr:'عدد سنين التقسيط',yrs:'سنين',res:'سعر الوحدة التقريبي اللي تقدر تستهدفه',dpv:'المقدم',note:'تقدير فقط وليس عرضا.',egp:'جنيه',
+ct:'قبل ما تشتري: قايمتك',cs:'نصايح عامة تسأل عنها قبل ما تدفع في أي وحدة. علّم على كل واحدة وانت ماشي. دي مش استشارة قانونية.',items:['خد نسخة العقد واقرأها قبل ما تدفع أي مبلغ.','اطلب ميعاد الاستلام مكتوب.','اطلب خطة الدفع كاملة: المقدم وكل قسط وأي مصاريف زيادة.','اسأل عن وديعة الصيانة أو رسوم النادي لو فيه.','اسأل مستوى التشطيب المشمول إيه.','بص على المشاريع اللي المطور سلّمها قبل كده.','ادفع بس على حساب الشركة الرسمي واحتفظ بكل إيصال.'],done:'تم',wq:'عندك سؤال؟ اسأل أركان على واتساب',w:[['خطط الدفع','أهلا أركان، عايز أسأل عن خطط الدفع.'],['مواعيد الاستلام','أهلا أركان، عايز أسأل عن مواعيد الاستلام.'],['التشطيب','أهلا أركان، عايز أسأل عن مستوى التشطيب.']]}};
+var t=function(){return X[ar()?'ar':'en']};
+var nf=function(n){return Math.round(n).toLocaleString(ar()?'ar-EG':'en-US')};
+var waBase=function(){var a=$('waFloat');return a&&a.href?a.href.split('?')[0]:'https://wa.me/201113243107'};
+var req=$('req'),anchor=$('calc')||req;if(!req||!req.parentNode)return;
+var s1=d.createElement('section');s1.className='sec';s1.id='afford';
+var s2=d.createElement('section');s2.className='sec';s2.id='chk';
+req.parentNode.insertBefore(s1,req);req.parentNode.insertBefore(s2,req);
+var st={m:50000,dp:20,y:7},CK='arkc',ck=[];try{ck=JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){}
+function price(){return st.m*st.y*12/(1-st.dp/100)}
+function r1(){var T=t();
+ s1.innerHTML='<h2 class="rv in">'+T.at+'</h2><div class="gl"></div><p class="sub">'+T.as+'</p><div class="calc"><label class="cl">'+T.am+'<input id="am" inputmode="numeric" value="'+st.m.toLocaleString('en-US')+'"></label><label class="cl">'+T.dp+': <b id="adv">'+st.dp+'%</b><input id="ad" type="range" min="0" max="50" step="5" value="'+st.dp+'"></label><label class="cl">'+T.yr+': <b id="ayv">'+st.y+' '+T.yrs+'</b><input id="ay" type="range" min="1" max="12" step="1" value="'+st.y+'"></label><div class="cout" style="grid-template-columns:1fr 1fr"><div><span>'+T.res+'</span><b id="ap">'+nf(price())+' '+T.egp+'</b></div><div><span>'+T.dpv+'</span><b id="adp">'+nf(price()*st.dp/100)+' '+T.egp+'</b></div></div><p class="cnote">'+T.note+'</p></div>';
+ var am=$('am');am.oninput=function(){st.m=Math.min(parseInt(am.value.replace(/\D/g,''),10)||0,100000000);u()};
+ $('ad').oninput=function(e){st.dp=+e.target.value;u()};$('ay').oninput=function(e){st.y=+e.target.value;u()};}
+function u(){var T=t();$('ap').textContent=nf(price())+' '+T.egp;$('adp').textContent=nf(price()*st.dp/100)+' '+T.egp;$('adv').textContent=st.dp+'%';$('ayv').textContent=st.y+' '+T.yrs}
+function r2(){var T=t(),n=T.items.length,c=ck.filter(function(i){return i<n}).length;
+ s2.innerHTML='<h2 class="rv in">'+T.ct+'</h2><div class="gl"></div><p class="sub">'+T.cs+'</p><div class="calc"><div class="ckbar"><i style="width:'+(c/n*100)+'%"></i></div><p class="ckn">'+c+' / '+n+' '+T.done+'</p><ul class="cklist">'+T.items.map(function(x,i){return'<li><label><input type="checkbox" data-i="'+i+'"'+(ck.indexOf(i)>-1?' checked':'')+'><span>'+x+'</span></label></li>'}).join('')+'</ul><h5 class="ckq">'+T.wq+'</h5><div class="ckw">'+T.w.map(function(w){return'<a class="chip" target="_blank" rel="noopener" href="'+waBase()+'?text='+encodeURIComponent(w[1])+'">'+w[0]+'</a>'}).join('')+'</div></div>';
+ s2.querySelectorAll('input[type=checkbox]').forEach(function(b){b.onchange=function(){var i=+b.dataset.i,k=ck.indexOf(i);if(b.checked&&k<0)ck.push(i);if(!b.checked&&k>-1)ck.splice(k,1);try{localStorage.setItem(CK,JSON.stringify(ck))}catch(e){}var n2=t().items.length,c2=ck.filter(function(x){return x<n2}).length;s2.querySelector('.ckbar i').style.width=(c2/n2*100)+'%';s2.querySelector('.ckn').textContent=c2+' / '+n2+' '+t().done}})}
+r1();r2();
+new MutationObserver(function(){r1();r2()}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+}catch(e){}
+})();
