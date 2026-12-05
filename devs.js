@@ -1,21 +1,21 @@
 // Developer project lists (names from each developer's own site and market guides).
-// Prices are indicative starting figures from third-party market sites (Aug-Nov 2026), not official price lists.
+// Prices are not listed: every project shows Price on request.
 var RG={sahel:['North Coast','الساحل الشمالي'],alamein:['New Alamein','العلمين الجديدة'],sokhna:['Ain Sokhna','العين السخنة']};
 function P(a,b,x,y,sn,sa){return{a:a,b:b,x:x,y:y,sn:sn,sa:sa}}
 var NW=['Nawy, Dec 2026','ناوي، ديسمبر 2026'];
 var CP={
 tmg:[['SouthMED','sahel'],['Virginia Beach','sahel']],
-palmhills:[['Hacienda Ras El Hekma','sahel'],['Palm Hills New Alamein','alamein',P(5,0,'Developer start price','أقل سعر من المطور',NW[0],NW[1])]],
+palmhills:[['Hacienda Ras El Hekma','sahel'],['Palm Hills New Alamein','alamein']],
 emaar:[['Marassi','sahel'],['Soul','sahel']],
-sodic:[['June','sahel',P(25.2,0,'Developer start price','أقل سعر من المطور',NW[0],NW[1])],['Caesar','sahel'],['Ogami','sahel']],
+sodic:[['June','sahel'],['Caesar','sahel'],['Ogami','sahel']],
 hap:[['SwanLake North Coast','sahel']],
-tatweer:[['Fouka Bay','sahel'],['Salt','sahel',P(5.4,0,'Developer start price','أقل سعر من المطور',NW[0],NW[1])],['D-Bay','sahel'],['IL Monte Galala','sokhna']],
-mountainview:[['Mountain View Ras El Hekma','sahel',P(16.8,0,'Developer start price','أقل سعر من المطور',NW[0],NW[1])],['LVLS','sahel']],
-lavista:[['La Vista Bay East','sahel',P(17.5,0,'Developer start price','أقل سعر من المطور',NW[0],NW[1])],['La Vista Ras El Hikma','sahel'],['La Vista Gardens','sokhna']],
+tatweer:[['Fouka Bay','sahel'],['Salt','sahel'],['D-Bay','sahel'],['IL Monte Galala','sokhna']],
+mountainview:[['Mountain View Ras El Hekma','sahel'],['LVLS','sahel']],
+lavista:[['La Vista Bay East','sahel'],['La Vista Ras El Hikma','sahel'],['La Vista Gardens','sokhna']],
 hydepark:[['Seashore','sahel']],
 g:[['Seashell Ras El Hekma','sahel']],
 modon:[['Wadi East','sahel'],['Marina Waterfront Residences','sahel']]};
-var PN=['Starting prices are taken from Nawy (December 2026) where the developer price is listed there. They are not official price lists and change often. Where no price is shown, Arkan will get you the current price.','أسعار البداية مأخوذة من موقع ناوي (ديسمبر 2026) حيث يعرض سعر المطور. وهي ليست قوائم أسعار رسمية وتتغير كثيراً. والمشروع اللي مفيهوش سعر، أركان هتجيبلك سعره الحالي.'];
+var PN=['Prices are given on request. Arkan will get you the current price directly from the developer.','الأسعار عند الطلب. أركان هتجيبلك السعر الحالي مباشرة من المطور.'];
 function ptxt(p,ar){if(!p||(!p.a&&!p.b))return ar?'السعر عند الطلب':'Price on request';
  if(p.b)return ar?'من '+p.a+' إلى '+p.b+' مليون جنيه':p.a+'M to '+p.b+'M EGP';return ar?'من '+p.a+' مليون جنيه':'From '+p.a+'M EGP'}
 function compHTML(k,ar,only){var out='',keys=only?(Array.isArray(only)?only:[only]):['sahel','alamein','sokhna'],any=0;
@@ -162,16 +162,6 @@ fb.onclick=function(){pn.classList.toggle('open');if(pn.classList.contains('open
 badge();stars();
 new MutationObserver(badge).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
 
-// budget match under the calculator
-function bm(){var c=$('calc');if(!c)return;var cp=$('cp');if(!cp)return;var v=parseInt(cp.value.replace(/\D/g,''),10)||0,T=t(),hits=[];
- if(typeof CP==='undefined'||typeof DV==='undefined')return;
- Object.keys(CP).forEach(function(k){(CP[k]||[]).forEach(function(p){var pr=p[2];if(pr&&pr.a&&pr.a*1e6<=v){var dv=DV.find(function(x){return x.k===k});hits.push((p[0])+' ('+(dv?(ar()?dv.ar:dv.en):k)+') - '+(ar()?'من ':'from ')+pr.a+(ar()?' مليون':'M'))}})});
- var box=$('bmbox');if(!box){box=d.createElement('div');box.id='bmbox';var cn=c.querySelector('.cnote');if(!cn)return;cn.parentNode.insertBefore(box,cn)}
- box.innerHTML='<h5>'+T.bm+'</h5>'+(hits.length?'<ul>'+hits.map(function(h){return'<li>'+esc(h)+'</li>'}).join('')+'</ul>':'<p>'+T.bnone+'</p>')+'<small>'+T.bn+'</small>'}
-d.addEventListener('input',function(e){if(e.target&&(e.target.id==='cp'||e.target.id==='cd'||e.target.id==='cy'))setTimeout(bm,0)});
-new MutationObserver(function(){setTimeout(bm,0)}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
-setTimeout(bm,300);
-
 // best time to call chips (adds to the free-text on send)
 var msg=$('msg');
 if(msg){var cw=d.createElement('div');cw.id='ctime';var sel='';
@@ -188,15 +178,5 @@ var f2=window.fetch;window.fetch=function(u){var a=arguments,isReq=typeof u==='s
 var sb=d.createElement('button');sb.id='shbtn';sb.type='button';d.body.appendChild(sb);
 var shl=function(){sb.textContent=t().sh};shl();new MutationObserver(shl).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
 sb.onclick=function(){var data={title:'Arkan Real Estate',text:t().shm,url:location.origin+'/'};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){sb.textContent=t().copied;setTimeout(shl,1800)})}};
-}catch(e){}
-})();
-
-/* ---- rev 9: source links on listed prices ---- */
-(function(){
-try{
-var SRC={'Palm Hills New Alamein':'https://www.nawy.com/compound/397-palm-hills-new-alamein','June':'https://www.nawy.com/compound/510-june','Salt':'https://www.nawy.com/compound/927-salt','Mountain View Ras El Hekma':'https://www.nawy.com/compound/45-mountain-view-ras-el-hekma','La Vista Bay East':'https://www.nawy.com/compound/161-la-vista-bay-east'};
-var mb=document.getElementById('mb');if(!mb)return;
-function add(){var ar=document.documentElement.lang==='ar';mb.querySelectorAll('.ci').forEach(function(ci){if(ci.querySelector('.srcl'))return;var b=ci.querySelector('b'),sm=ci.querySelector('small');if(!b||!sm)return;var u=SRC[b.textContent.trim()];if(!u)return;var a=document.createElement('a');a.className='srcl';a.href=u;a.target='_blank';a.rel='noopener nofollow';a.textContent=ar?' · المصدر: ناوي (افتح للتأكد)':' · Source: Nawy (open to check)';sm.appendChild(a)})}
-new MutationObserver(add).observe(mb,{childList:true,subtree:true});
 }catch(e){}
 })();
