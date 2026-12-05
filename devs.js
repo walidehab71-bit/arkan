@@ -190,3 +190,13 @@ var shl=function(){sb.textContent=t().sh};shl();new MutationObserver(shl).observ
 sb.onclick=function(){var data={title:'Arkan Real Estate',text:t().shm,url:location.origin+'/'};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){sb.textContent=t().copied;setTimeout(shl,1800)})}};
 }catch(e){}
 })();
+
+/* ---- rev 9: source links on listed prices ---- */
+(function(){
+try{
+var SRC={'Palm Hills New Alamein':'https://www.nawy.com/compound/397-palm-hills-new-alamein','June':'https://www.nawy.com/compound/510-june','Salt':'https://www.nawy.com/compound/927-salt','Mountain View Ras El Hekma':'https://www.nawy.com/compound/45-mountain-view-ras-el-hekma','La Vista Bay East':'https://www.nawy.com/compound/161-la-vista-bay-east'};
+var mb=document.getElementById('mb');if(!mb)return;
+function add(){var ar=document.documentElement.lang==='ar';mb.querySelectorAll('.ci').forEach(function(ci){if(ci.querySelector('.srcl'))return;var b=ci.querySelector('b'),sm=ci.querySelector('small');if(!b||!sm)return;var u=SRC[b.textContent.trim()];if(!u)return;var a=document.createElement('a');a.className='srcl';a.href=u;a.target='_blank';a.rel='noopener nofollow';a.textContent=ar?' · المصدر: ناوي (افتح للتأكد)':' · Source: Nawy (open to check)';sm.appendChild(a)})}
+new MutationObserver(add).observe(mb,{childList:true,subtree:true});
+}catch(e){}
+})();
