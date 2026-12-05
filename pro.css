@@ -93,3 +93,22 @@ h2.rv+.gl{animation:glw 3.5s ease-in-out infinite}
 @keyframes glw{50%{filter:drop-shadow(0 0 6px rgba(127,176,255,.8));width:170px}}
 .tp:hover,.chip:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(47,99,184,.3)}
 @media(prefers-reduced-motion:reduce){#splash,#cvs,.btn:after,h2.rv+.gl{display:none!important;animation:none}}
+
+/* ---- rev 7 ---- */
+.calc{max-width:640px;margin:26px auto 0;padding:26px;border:1px solid rgba(47,99,184,.5);border-radius:16px;background:rgba(8,16,32,.7);backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(47,99,184,.18)}
+.cl{display:block;margin-bottom:18px;color:#bcd6ff;font-size:15px}
+.cl b{color:#fff}
+.cl input[type=text],.cl input:not([type]){display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:10px;border:1px solid #22344f;background:#0a1424;color:#fff;font-size:18px}
+.cl input[type=range]{display:block;width:100%;margin-top:10px;accent-color:#2f63b8}
+.cout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 20px;text-align:center}
+.cout div{border:1px solid rgba(127,176,255,.3);border-radius:12px;padding:14px 6px;background:rgba(20,40,80,.35)}
+.cout span{display:block;font-size:13px;color:#9db1d1;margin-bottom:6px}
+.cout b{font-family:Georgia,serif;font-weight:400;font-size:clamp(15px,4.2vw,22px);color:#eaf3ff}
+@media(max-width:520px){.cout{grid-template-columns:1fr}}
+#calc .btn{display:block;width:100%}
+.cnote{text-align:center;font-size:12px;color:#7f8fb3;margin:12px 0 0}
+#mic{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 16px;border-radius:999px;border:1px solid #2f63b8;background:transparent;color:#bcd6ff;cursor:pointer;font-size:14px}
+#mic.rec{background:#2f63b8;color:#fff;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{box-shadow:0 0 0 8px rgba(47,99,184,.25)}}
+#slown{position:fixed;inset-inline:16px;bottom:90px;z-index:90;max-width:420px;margin-inline:auto;padding:14px 18px;border-radius:12px;background:#0e1e38;border:1px solid #2f63b8;color:#eaf3ff;text-align:center;font-size:15px}
+#inst{position:fixed;bottom:20px;inset-inline-end:84px;z-index:40;padding:11px 18px;border-radius:999px;border:1px solid #7fb0ff;background:rgba(4,7,14,.92);color:#eaf3ff;cursor:pointer;font-size:14px}
