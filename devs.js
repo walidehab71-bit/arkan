@@ -80,3 +80,54 @@ if(matchMedia('(hover:hover)').matches){
 }
 }catch(e){}
 })();
+
+/* ---- rev 7: installment calculator, voice input, draft save, app install, slow-server notice ---- */
+(function(){
+try{
+var d=document,$=function(i){return d.getElementById(i)};
+var isAr=function(){return d.documentElement.lang==='ar'};
+var TX={en:{ct:'Installment calculator',cs:'Estimate your payment plan in seconds. This is a simple interest-free estimate; real plans differ by developer and project.',pr:'Unit price (EGP)',dp:'Down payment',yr:'Years to pay',yrs:'years',o1:'Down payment',o2:'Monthly',o3:'Every 3 months',send:'Use this plan in my request',note:'Estimate only. Not an offer.',mic:'Speak your request',micOn:'Listening...',inst:'Install the Arkan app',slow:'The server is waking up. Please wait up to a minute, your request is safe.',egp:'EGP'},
+ar:{ct:'حاسبة الأقساط',cs:'اعرف خطة الدفع التقريبية في ثواني. ده تقدير بسيط بدون فوايد، والخطط الحقيقية بتختلف حسب المطور والمشروع.',pr:'سعر الوحدة (جنيه)',dp:'المقدم',yr:'عدد سنين التقسيط',yrs:'سنين',o1:'المقدم',o2:'القسط الشهري',o3:'القسط كل 3 شهور',send:'استخدم الخطة دي في طلبي',note:'تقدير فقط وليس عرضا.',mic:'اتكلم واكتب طلبك',micOn:'بسمعك...',inst:'ثبّت تطبيق أركان',slow:'السيرفر بيصحى. استنى لحد دقيقة، وطلبك في أمان.',egp:'جنيه'}};
+var t=function(){return TX[isAr()?'ar':'en']};
+var nf=function(n){return Math.round(n).toLocaleString(isAr()?'ar-EG':'en-US')};
+
+// 1. installment calculator
+var sec=d.createElement('section');sec.className='sec';sec.id='calc';
+var req=$('req');if(req&&req.parentNode)req.parentNode.insertBefore(sec,req);
+var st={p:5000000,dp:20,y:7};
+function calc(){var T=t(),dpv=st.p*st.dp/100,rest=st.p-dpv,m=rest/(st.y*12);
+ sec.innerHTML='<h2 class="rv in">'+T.ct+'</h2><div class="gl"></div><p class="sub">'+T.cs+'</p><div class="calc"><label class="cl">'+T.pr+'<input id="cp" inputmode="numeric" value="'+st.p.toLocaleString('en-US')+'"></label><label class="cl">'+T.dp+': <b>'+st.dp+'%</b><input id="cd" type="range" min="0" max="50" step="5" value="'+st.dp+'"></label><label class="cl">'+T.yr+': <b>'+st.y+' '+T.yrs+'</b><input id="cy" type="range" min="1" max="12" step="1" value="'+st.y+'"></label><div class="cout"><div><span>'+T.o1+'</span><b>'+nf(dpv)+' '+T.egp+'</b></div><div><span>'+T.o2+'</span><b>'+nf(m)+' '+T.egp+'</b></div><div><span>'+T.o3+'</span><b>'+nf(m*3)+' '+T.egp+'</b></div></div><button type="button" class="btn gold" id="cuse">'+T.send+'</button><p class="cnote">'+T.note+'</p></div>';
+ var cp=$('cp');cp.oninput=function(){var v=parseInt(cp.value.replace(/\D/g,''),10)||0;st.p=Math.min(v,2000000000);upd(true)};
+ $('cd').oninput=function(e){st.dp=+e.target.value;upd()};$('cy').oninput=function(e){st.y=+e.target.value;upd()};
+ $('cuse').onclick=function(){var b=$('budget'),m2=$('msg');if(b)b.value=st.p.toLocaleString('en-US');if(m2){var line=(isAr()?'خطة الدفع: مقدم ':'Payment plan: down payment ')+st.dp+'% / '+st.y+(isAr()?' سنين':' years');if(m2.value.indexOf(line)<0)m2.value=(m2.value?m2.value+'\n':'')+line;m2.dispatchEvent(new Event('input',{bubbles:true}))}if(b)b.dispatchEvent(new Event('input',{bubbles:true}));$('req').scrollIntoView({behavior:'smooth'})};
+}
+function upd(keepInput){var T=t(),dpv=st.p*st.dp/100,m=(st.p-dpv)/(st.y*12),o=sec.querySelectorAll('.cout b'),lb=sec.querySelectorAll('.cl b');
+ if(!o.length)return calc();o[0].textContent=nf(dpv)+' '+T.egp;o[1].textContent=nf(m)+' '+T.egp;o[2].textContent=nf(m*3)+' '+T.egp;lb[0].textContent=st.dp+'%';lb[1].textContent=st.y+' '+T.yrs;
+ var cp=$('cp');if(!keepInput)cp.value=st.p.toLocaleString('en-US')}
+calc();
+new MutationObserver(calc).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+
+// 2. voice input
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,msg=$('msg');
+if(SR&&msg){var mb=d.createElement('button');mb.type='button';mb.id='mic';mb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span></span>';
+ var lab=function(on){mb.querySelector('span').textContent=on?t().micOn:t().mic;mb.classList.toggle('rec',!!on)};lab(false);
+ msg.parentNode.insertBefore(mb,msg);var rec=null;
+ mb.onclick=function(){if(rec){rec.stop();return}rec=new SR();rec.lang=isAr()?'ar-EG':'en-US';rec.interimResults=false;rec.onresult=function(e){var s='';for(var i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;msg.value=(msg.value?msg.value+' ':'')+s;msg.dispatchEvent(new Event('input',{bubbles:true}))};rec.onend=function(){rec=null;lab(false)};rec.onerror=function(){rec=null;lab(false)};lab(true);try{rec.start()}catch(e){rec=null;lab(false)}};
+ new MutationObserver(function(){if(!rec)lab(false)}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+
+// 3. draft autosave (this device only)
+var K='arkd',ids=['name','phone','budget','msg'],sv={};
+try{sv=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ids.forEach(function(i){var el=$(i);if(!el)return;if(sv[i]&&!el.value){el.value=sv[i];el.dispatchEvent(new Event('input',{bubbles:true}))}el.addEventListener('input',function(){sv[i]=el.value;try{localStorage.setItem(K,JSON.stringify(sv))}catch(e){}})});
+var okb=$('ok');if(okb)new MutationObserver(function(){if(okb.classList.contains('on')){try{localStorage.removeItem(K)}catch(e){}}}).observe(okb,{attributes:true,attributeFilter:['class']});
+
+// 4. slow-server notice on submit
+var of=window.fetch;window.fetch=function(u){var a=arguments,p=of.apply(this,a),isReq=typeof u==='string'&&u.indexOf('/api/request')===0;if(isReq){var tm=setTimeout(function(){var n=d.createElement('div');n.id='slown';n.textContent=t().slow;d.body.appendChild(n)},5000);var cl=function(){clearTimeout(tm);var n=$('slown');if(n)n.remove()};p.then(cl,cl)}return p};
+
+// 5. installable app + instant repeat visits
+var link=d.createElement('link');link.rel='manifest';link.href='/manifest.webmanifest';d.head.appendChild(link);
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+var dp0=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp0=e;if($('inst'))return;var b=d.createElement('button');b.id='inst';b.type='button';b.textContent=t().inst;b.onclick=function(){dp0.prompt();dp0=null;b.remove()};d.body.appendChild(b)});
+}catch(e){}
+})();
