@@ -131,3 +131,14 @@ h2.rv+.gl{animation:glw 3.5s ease-in-out infinite}
 #shbtn{position:fixed;top:78px;inset-inline-end:14px;z-index:30;padding:7px 14px;border-radius:999px;border:1px solid rgba(127,176,255,.6);background:rgba(4,7,14,.8);color:#bcd6ff;cursor:pointer;font-size:13px}
 #err .btn{display:inline-block;margin-top:8px;padding:8px 16px;text-decoration:none}
 #slpan ul{list-style:none;margin:0 0 14px;padding:0}
+.ckbar{height:8px;border-radius:99px;background:rgba(127,176,255,.15);overflow:hidden}
+.ckbar i{display:block;height:100%;background:linear-gradient(90deg,#2f63b8,#7fb0ff);transition:width .4s var(--ease)}
+.ckn{margin:8px 0 14px;color:#9db1d1;font-size:13px;text-align:end}
+.cklist{list-style:none;margin:0 0 18px;padding:0}
+.cklist li{border-bottom:1px solid rgba(255,255,255,.08)}
+.cklist label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer;color:#e6edf8;font-size:15px;line-height:1.6}
+.cklist input{margin-top:5px;width:18px;height:18px;accent-color:#2f63b8;flex:none}
+.cklist input:checked+span{color:#7f8fb3;text-decoration:line-through}
+.ckq{margin:6px 0 10px;font-size:15px;font-weight:600;color:#bcd6ff}
+.ckw{display:flex;flex-wrap:wrap;gap:8px}
+.ckw .chip{text-decoration:none;display:inline-block}
