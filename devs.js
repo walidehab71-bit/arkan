@@ -131,3 +131,62 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
 var dp0=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp0=e;if($('inst'))return;var b=d.createElement('button');b.id='inst';b.type='button';b.textContent=t().inst;b.onclick=function(){dp0.prompt();dp0=null;b.remove()};d.body.appendChild(b)});
 }catch(e){}
 })();
+
+/* ---- rev 8: shortlist, budget match, call-time, WhatsApp fallback, share ---- */
+(function(){
+try{
+var d=document,$=function(i){return d.getElementById(i)},ar=function(){return d.documentElement.lang==='ar'};
+var X={en:{sl:'Shortlist',add:'Add to my request',wa:'Send on WhatsApp',empty:'Tap the star next to any project to save it here.',rm:'Remove',close:'Close',star:'Save to shortlist',bm:'Listed projects starting within this price',bn:'Starting prices are indicative (third-party market sites), not official. Many projects show price on request.',bnone:'No listed start price fits this budget. Arkan can check current prices for you.',ct:'Best time to call',c1:'Morning',c2:'Afternoon',c3:'Evening',sh:'Share',shm:'Arkan Real Estate: tell us your dream home.',copied:'Link copied',fb:'We could not reach the server. Your request is not lost: send it on WhatsApp in one tap.',fbb:'Send request on WhatsApp',sl2:'My shortlist: ',call:'Best time to call me: ',req:'Request: '},
+ar:{sl:'المفضلة',add:'ضيفها لطلبي',wa:'ابعتها واتساب',empty:'اضغط النجمة جنب أي مشروع عشان تحفظه هنا.',rm:'شيل',close:'إغلاق',star:'احفظ في المفضلة',bm:'مشاريع سعر بدايتها المعلن ضمن الميزانية دي',bn:'أسعار البداية استرشادية من مواقع سوق خارجية وليست رسمية. ومشاريع كتير سعرها عند الطلب.',bnone:'مفيش مشروع بسعر بداية معلن يناسب الميزانية دي. أركان تقدر تراجع الأسعار الحالية لك.',ct:'أنسب وقت للاتصال',c1:'صباحا',c2:'بعد الظهر',c3:'مساء',sh:'شارك',shm:'أركان للعقارات: قولنا بيت أحلامك.',copied:'اتنسخ الرابط',fb:'معرفناش نوصل للسيرفر. طلبك مضاعش: ابعته واتساب بضغطة.',fbb:'ابعت الطلب واتساب',sl2:'مفضلتي: ',call:'أنسب وقت للاتصال بي: ',req:'الطلب: '}};
+var t=function(){return X[ar()?'ar':'en']};
+var K='arks2',list=[];try{list=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+var save=function(){try{localStorage.setItem(K,JSON.stringify(list))}catch(e){}};
+var waBase=function(){var a=$('waFloat');return a&&a.href?a.href.split('?')[0]:'https://wa.me/201113243107'};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+// shortlist stars inside developer modal
+var mb=$('mb');
+function stars(){if(!mb)return;var h=mb.querySelector('h3'),dn=h?h.textContent:'';mb.querySelectorAll('.ci').forEach(function(ci){if(ci.querySelector('.sbtn'))return;var b=ci.querySelector('b');if(!b)return;var key=dn+' | '+b.textContent;var s=d.createElement('button');s.type='button';s.className='sbtn';s.title=t().star;s.setAttribute('aria-label',t().star);s.textContent='\u2606';var on=function(){s.classList.toggle('on',list.indexOf(key)>-1);s.textContent=list.indexOf(key)>-1?'\u2605':'\u2606'};on();s.onclick=function(e){e.stopPropagation();var i=list.indexOf(key);if(i>-1)list.splice(i,1);else list.push(key);save();on();badge()};ci.insertBefore(s,ci.firstChild)})}
+if(mb)new MutationObserver(stars).observe(mb,{childList:true,subtree:true});
+
+// floating shortlist button + panel
+var fb=d.createElement('button');fb.id='slbtn';fb.type='button';d.body.appendChild(fb);
+var pn=d.createElement('div');pn.id='slpan';d.body.appendChild(pn);
+function badge(){fb.textContent='\u2605 '+t().sl+' ('+list.length+')';fb.style.display=list.length?'block':'none';if(!list.length)pn.classList.remove('open');if(pn.classList.contains('open'))panel()}
+function msgText(){return t().sl2+list.join('; ')}
+function panel(){var T=t();pn.innerHTML='<button type="button" class="slx" aria-label="'+T.close+'">&times;</button><h4>'+T.sl+'</h4>'+(list.length?'<ul>'+list.map(function(k,i){return'<li><span>'+esc(k)+'</span><button type="button" data-i="'+i+'">'+T.rm+'</button></li>'}).join('')+'</ul><div class="slb"><button type="button" class="btn gold" id="sladd">'+T.add+'</button><a class="btn" id="slwa" target="_blank" rel="noopener" href="'+waBase()+'?text='+encodeURIComponent(msgText())+'">'+T.wa+'</a></div>':'<p>'+T.empty+'</p>');
+ pn.querySelector('.slx').onclick=function(){pn.classList.remove('open')};
+ pn.querySelectorAll('li button').forEach(function(b){b.onclick=function(){list.splice(+b.dataset.i,1);save();badge();if(mb)mb.querySelectorAll('.sbtn').forEach(function(x){x.remove()});stars()}});
+ var a=$('sladd');if(a)a.onclick=function(){var m=$('msg');if(m){var line=msgText();if(m.value.indexOf(line)<0)m.value=(m.value?m.value+'\n':'')+line;m.dispatchEvent(new Event('input',{bubbles:true}))}pn.classList.remove('open');$('req').scrollIntoView({behavior:'smooth'})}}
+fb.onclick=function(){pn.classList.toggle('open');if(pn.classList.contains('open'))panel()};
+badge();stars();
+new MutationObserver(badge).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+
+// budget match under the calculator
+function bm(){var c=$('calc');if(!c)return;var cp=$('cp');if(!cp)return;var v=parseInt(cp.value.replace(/\D/g,''),10)||0,T=t(),hits=[];
+ if(typeof CP==='undefined'||typeof DV==='undefined')return;
+ Object.keys(CP).forEach(function(k){(CP[k]||[]).forEach(function(p){var pr=p[2];if(pr&&pr.a&&pr.a*1e6<=v){var dv=DV.find(function(x){return x.k===k});hits.push((p[0])+' ('+(dv?(ar()?dv.ar:dv.en):k)+') - '+(ar()?'من ':'from ')+pr.a+(ar()?' مليون':'M'))}})});
+ var box=$('bmbox');if(!box){box=d.createElement('div');box.id='bmbox';var cn=c.querySelector('.cnote');if(!cn)return;cn.parentNode.insertBefore(box,cn)}
+ box.innerHTML='<h5>'+T.bm+'</h5>'+(hits.length?'<ul>'+hits.map(function(h){return'<li>'+esc(h)+'</li>'}).join('')+'</ul>':'<p>'+T.bnone+'</p>')+'<small>'+T.bn+'</small>'}
+d.addEventListener('input',function(e){if(e.target&&(e.target.id==='cp'||e.target.id==='cd'||e.target.id==='cy'))setTimeout(bm,0)});
+new MutationObserver(function(){setTimeout(bm,0)}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+setTimeout(bm,300);
+
+// best time to call chips (adds to the free-text on send)
+var msg=$('msg');
+if(msg){var cw=d.createElement('div');cw.id='ctime';var sel='';
+ var draw=function(){var T=t();cw.innerHTML='<span>'+T.ct+'</span>'+[['c1','10-1'],['c2','1-5'],['c3','5-9']].map(function(a){return'<button type="button" class="chip'+(sel===a[0]?' on':'')+'" data-c="'+a[0]+'">'+T[a[0]]+' ('+a[1]+')</button>'}).join('');cw.querySelectorAll('button').forEach(function(b){b.onclick=function(){sel=sel===b.dataset.c?'':b.dataset.c;draw()}})};
+ draw();new MutationObserver(draw).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+ msg.parentNode.insertBefore(cw,msg.nextSibling.nextSibling||null);
+ var f=$('f');if(f)f.addEventListener('submit',function(){var T=t();if(sel){var m=T.call+T[sel];if(msg.value.indexOf(T.call)<0)msg.value=(msg.value?msg.value+'\n':'')+m}},true);
+}
+
+// WhatsApp fallback if sending fails
+var f2=window.fetch;window.fetch=function(u){var a=arguments,isReq=typeof u==='string'&&u.indexOf('/api/request')===0,body=isReq&&a[1]&&a[1].body;var p=f2.apply(this,a);if(isReq){var fail=function(){var b={};try{b=JSON.parse(body)}catch(e){}var T=t(),lines=[T.req+(b.type||''),b.area||'',b.budget?'Budget: '+b.budget:'',b.timing||'',b.phone?'Phone: '+b.phone:'',b.message||''].filter(Boolean).join('\n');var er=$('err');if(er){er.innerHTML=esc(T.fb)+' <a class="btn gold" target="_blank" rel="noopener" href="'+waBase()+'?text='+encodeURIComponent(lines)+'">'+esc(T.fbb)+'</a>'}};p.then(function(r){if(!r.ok&&r.status>=500)fail()},fail)}return p};
+
+// share
+var sb=d.createElement('button');sb.id='shbtn';sb.type='button';d.body.appendChild(sb);
+var shl=function(){sb.textContent=t().sh};shl();new MutationObserver(shl).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+sb.onclick=function(){var data={title:'Arkan Real Estate',text:t().shm,url:location.origin+'/'};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){sb.textContent=t().copied;setTimeout(shl,1800)})}};
+}catch(e){}
+})();
