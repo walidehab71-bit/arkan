@@ -4,8 +4,8 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'arkan123';
 const PHONE = process.env.PHONE || '01113243107';
 const DATA = path.join(__dirname, 'data.json');
-const FILES = { '/': 'index.html', '/index.html': 'index.html', '/admin': 'admin.html', '/admin.html': 'admin.html', '/style.css': 'style.css', '/logo.png': 'logo.png', '/icon.png': 'icon.png', '/devs.js': 'devs.js', '/pro.css': 'pro.css' };
-const TYPES = { png: 'image/png', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8' };
+const FILES = { '/': 'index.html', '/index.html': 'index.html', '/admin': 'admin.html', '/admin.html': 'admin.html', '/style.css': 'style.css', '/logo.png': 'logo.png', '/icon.png': 'icon.png', '/devs.js': 'devs.js', '/pro.css': 'pro.css', '/sw.js': 'sw.js', '/manifest.webmanifest': 'manifest.webmanifest', '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png' };
+const TYPES = { png: 'image/png', html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8' };
 
 // ---- storage: Postgres when DATABASE_URL is set, else a JSON file ----
 let pool = null, mem = {};
